@@ -17,7 +17,7 @@
 2. Сотрудник ищет клиента по телефону. Если клиента нет — создаёт запись в `clients`.
 3. Сотрудник смотрит таблицу `bookings` и проверяет, что в `rooms` есть свободная комната на этот интервал (свободна комната №3).
 4. Сотрудник создаёт запись в `bookings`: клиент, комната №3, начало 18:00, конец 21:00, статус «ожидает оплаты», сотрудник-оформитель — сам администратор.
-5. Клиент просит ещё два микрофона и комбик. Сотрудник добавляет две записи в связующую таблицу `booking_equipment` (оборудование id 1 и id 3, по 1–2 шт.), при этом в `equipment.available_count` количество доступных единиц уменьшается.
+5. Клиент просит ещё два микрофона и комбик. Сотрудник добавляет две записи в связующую таблицу `booking_equipment` (оборудование id 7 и id 12, по 1 шт.), при этом в `equipment.available_count` количество доступных единиц уменьшается.
 6. Клиент оплачивает. Сотрудник меняет в `bookings` статус на «оплачено» и заполняет `paid_at`.
 7. После репетиции сотрудник меняет статус на «завершено» и заполняет `closed_at`. Оборудование возвращается: `equipment.available_count` увеличивается обратно.
 
@@ -40,67 +40,7 @@
 
 **Какие брони просрочены по оплате на выбранную дату** — то есть брони со статусом «ожидает оплаты», у которых `starts_at` раньше даты отчёта, а `paid_at` не заполнен?
 
-## Схема базы данных
-
-### ER-диаграмма (Mermaid)
-
-```mermaid
-erDiagram
-    EMPLOYEES ||--o{ BOOKINGS : "оформляет"
-    CLIENTS ||--o{ BOOKINGS : "бронирует"
-    ROOMS ||--o{ BOOKINGS : "содержит"
-    BOOKINGS ||--o{ BOOKING_EQUIPMENT : "включает"
-    EQUIPMENT ||--o{ BOOKING_EQUIPMENT : "входит в"
-
-    EMPLOYEES {
-        int id PK
-        varchar full_name
-        varchar phone
-        varchar position
-        date hired_at
-    }
-    CLIENTS {
-        int id PK
-        varchar full_name
-        varchar phone
-        varchar email
-        date registered_at
-    }
-    ROOMS {
-        int id PK
-        varchar name
-        smallint capacity
-        numeric hourly_price
-        boolean has_drums
-        boolean is_active
-    }
-    EQUIPMENT {
-        int id PK
-        varchar name
-        varchar category
-        smallint total_count
-        smallint available_count
-        numeric daily_price
-    }
-    BOOKINGS {
-        int id PK
-        int client_id FK
-        int room_id FK
-        int employee_id FK
-        timestamptz starts_at
-        timestamptz ends_at
-        varchar status
-        numeric total_price
-        timestamptz paid_at
-        timestamptz closed_at
-    }
-    BOOKING_EQUIPMENT {
-        int id PK
-        int booking_id FK
-        int equipment_id FK
-        smallint quantity
-    }
-```
+## Схема базы данных (ДЗ 1, Markdown-таблицы)
 
 ### Сотрудники (`employees`)
 
@@ -199,47 +139,4 @@ erDiagram
 
 **Пример нормализации:** данные о комнате (название, вместимость, цена за час, наличие барабанов) вынесены из таблицы `bookings` в отдельную таблицу `rooms`. Если бы они хранились прямо в брони, при смене цены или вместимости комнаты пришлось бы переписывать все прошлые брони, а цена старых броней «поплыла» бы. Теперь `bookings` хранит только `room_id`, а реквизиты комнаты меняются в одном месте. Аналогично реквизиты оборудования вынесены из позиций брони в `equipment`.
 
-## ДЗ 2: таблицы и данные
-
-### Файлы
-
-- `schema.sql` — создание всех 6 таблиц с типами PostgreSQL, первичными и внешними ключами, ограничениями NOT NULL / UNIQUE / CHECK. Команды упорядочены так, что таблица, на которую ссылается внешний ключ, создаётся раньше зависимой.
-- `seed.sql` — тестовые данные. Сначала идут строки, на которые ссылаются внешние ключи (сотрудники, клиенты, комнаты, оборудование), затем зависимые записи (брони, позиции брони).
-
-### Порядок запуска
-
-```bash
-psql -U postgres -d soundroom -f schema.sql
-psql -U postgres -d soundroom -f seed.sql
-```
-
-Оба файла выполняются на пустой базе целиком, без ошибок.
-
-### Тестовые данные и справочники
-
-Основные и связующая таблицы заполнены не менее чем по 20 записей. Короткие справочники заполнены полным перечнем: в студии реально работают 3 сотрудника и есть 4 комнаты (одна на ремонте) — больше записей в этих таблицах смысла не имеет, поэтому они приведены полностью и маленькие.
-
-Предусмотрены аналоги краевых случаев из задания:
-
-- **Допустимый NULL:** брони id 25 и 29 со статусом «ожидает оплаты» — у них не заполнен `paid_at` (и `closed_at`).
-- **Запись без связанных операций:** оборудование id 6 «Стойка для гитары» ни разу не добавлялось ни в одну бронь (нет строк в `booking_equipment`); комната id 4 «Каморка» ни разу не бронировалась (на ремонте).
-- **Строки на границах периода:** бронь id 2 начинается 1 ноября 2026, брони id 3 и 4 — ровно в начале 1 декабря 2026.
-- **Группы с разными итогами:** у сотрудников разное число оформленных броней (по `bookings.employee_id` — от нескольких до десятка).
-
-### Число строк (SELECT COUNT(*))
-
-| Таблица | Строк |
-|---|---|
-| employees | 3 |
-| clients | 20 |
-| rooms | 4 |
-| equipment | 6 |
-| bookings | 34 |
-| booking_equipment | 44 |
-
-### Проверка ограничений
-
-Две неверные записи, отклонённые ограничениями (выполнялись отдельно от seed.sql):
-
-1. **Внешний ключ:** `INSERT INTO bookings (client_id, ...) VALUES (999, ...)` → ошибка: `insert or update on table "bookings" violates foreign key constraint` — клиента с id 999 не существует. Сработал внешний ключ `bookings_client_id_fkey`.
-2. **UNIQUE:** `INSERT INTO clients (full_name, phone, email) VALUES ('Тест Дубль', '+7 950 100-00-01', NULL)` → ошибка: `duplicate key value violates unique constraint "clients_phone_key"` — телефон `+7 950 100-00-01` уже есть у первого клиента.
+> SQL-скрипты, тестовые данные и ER-диаграмма Mermaid появятся в ДЗ 2.
