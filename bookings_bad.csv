@@ -1,0 +1,2 @@
+client_id,room_id,employee_id,starts_at,ends_at,status,total_price,paid_at,closed_at
+999,1,1,2027-01-15 18:00+10,2027-01-15 20:00+10,ожидает оплаты,800.00,,
