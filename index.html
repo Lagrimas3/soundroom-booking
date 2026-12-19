@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SoundRoom — рабочее место администратора</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="page-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark">♪</span>
+        <div>
+          <p class="brand-name">SoundRoom</p>
+          <p class="brand-sub">Бронирование репетиционных комнат и оборудования</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="#bookings">Журнал броней</a>
+        <a href="#new-booking">Новая бронь</a>
+        <a href="#report">Отчёт за ноябрь</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section id="bookings" class="section">
+      <div class="section-head">
+        <div>
+          <h1>Журнал броней</h1>
+          <p class="section-note">Первые 10 броней по дате начала. Запрос 01 из ДЗ 3 (dz3_queries.sql).</p>
+        </div>
+        <label class="search">
+          <span class="search-label">Поиск по названию</span>
+          <input type="search" placeholder="Например: микрофон">
+        </label>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>№ брони</th>
+              <th>Клиент</th>
+              <th>Комната</th>
+              <th>Начало</th>
+              <th>Статус</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>35</td>
+              <td>Соня Мальцева</td>
+              <td>Комната №1 «Гараж»</td>
+              <td>01.11.2026, 00:00</td>
+              <td><span class="badge badge-done">Завершена</span></td>
+            </tr>
+            <tr>
+              <td>1</td>
+              <td>Павел Громов</td>
+              <td>Комната №2 «Лофт»</td>
+              <td>01.11.2026, 18:00</td>
+              <td><span class="badge badge-done">Завершена</span></td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Лена Штерн</td>
+              <td>Комната №3 «Сцена»</td>
+              <td>01.11.2026, 19:00</td>
+              <td><span class="badge badge-done">Завершена</span></td>
+            </tr>
+            <tr>
+              <td>26</td>
+              <td>Григорий Лунёв</td>
+              <td>Комната №2 «Лофт»</td>
+              <td>02.11.2026, 18:00</td>
+              <td><span class="badge badge-done">Завершена</span></td>
+            </tr>
+            <tr>
+              <td>14</td>
+              <td>Ольга Радуга</td>
+              <td>Комната №3 «Сцена»</td>
+              <td>03.11.2026, 19:00</td>
+              <td><span class="badge badge-done">Завершена</span></td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>Тимур Алиев</td>
+              <td>Комната №3 «Сцена»</td>
+              <td>05.11.2026, 20:00</td>
+              <td><span class="badge badge-done">Завершена</span></td>
+            </tr>
+            <tr>
+              <td>15</td>
+              <td>Тимур Алиев</td>
+              <td>Комната №1 «Гараж»</td>
+              <td>06.11.2026, 11:00</td>
+              <td><span class="badge badge-done">Завершена</span></td>
+            </tr>
+            <tr>
+              <td>27</td>
+              <td>Вера Соколихина</td>
+              <td>Комната №1 «Гараж»</td>
+              <td>07.11.2026, 14:00</td>
+              <td><span class="badge badge-done">Завершена</span></td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>Соня Мальцева</td>
+              <td>Комната №1 «Гараж»</td>
+              <td>08.11.2026, 15:00</td>
+              <td><span class="badge badge-done">Завершена</span></td>
+            </tr>
+            <tr>
+              <td>16</td>
+              <td>Соня Мальцева</td>
+              <td>Комната №2 «Лофт»</td>
+              <td>09.11.2026, 20:00</td>
+              <td><span class="badge badge-done">Завершена</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="new-booking" class="section">
+      <h2>Новая бронь</h2>
+      <p class="section-note">Операция из ДЗ 5 (dz5_scenario_a.sql): оформление брони с выбранным оборудованием. Кнопка пока отключена — отправка заработает в ДЗ 8.</p>
+
+      <form class="booking-form" action="#" method="post">
+        <div class="form-grid">
+          <label class="field">
+            <span class="field-label">Клиент</span>
+            <select name="client">
+              <option>Павел Громов</option>
+              <option>Лена Штерн</option>
+              <option>Денис Крылов</option>
+              <option>Ольга Радуга</option>
+              <option>Тимур Алиев</option>
+              <option>Соня Мальцева</option>
+              <option>Виктор Плотин</option>
+              <option>Кира Зимина</option>
+              <option>Артём Снегирёв</option>
+              <option>Нина Фокина</option>
+              <option>Григорий Лунёв</option>
+              <option>Вера Соколихина</option>
+              <option>Роман Чижиков</option>
+              <option>Алина Берестова</option>
+              <option>Станислав Жук</option>
+              <option>Полина Крамер</option>
+              <option>Евгений Туманов</option>
+              <option>Яна Рубцова</option>
+              <option>Марк Седов</option>
+              <option>Василиса Орлова</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Комната</span>
+            <select name="room">
+              <option>Комната №1 «Гараж» — 400 ₽/час</option>
+              <option>Комната №2 «Лофт» — 600 ₽/час</option>
+              <option>Комната №3 «Сцена» — 900 ₽/час</option>
+              <option>Комната №4 «Каморка» — 300 ₽/час</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Дата</span>
+            <input type="date" name="date" value="2026-12-16">
+          </label>
+
+          <label class="field">
+            <span class="field-label">Начало</span>
+            <input type="time" name="starts_at" value="18:00">
+          </label>
+
+          <label class="field">
+            <span class="field-label">Конец</span>
+            <input type="time" name="ends_at" value="21:00">
+          </label>
+        </div>
+
+        <fieldset class="equipment">
+          <legend>Оборудование к брони</legend>
+          <label class="check"><input type="checkbox" name="equipment" checked> Микрофон Shure SM58 — 250 ₽/день, остаток 2</label>
+          <label class="check"><input type="checkbox" name="equipment" checked> Комбик Fender Champion — 400 ₽/день, остаток 1</label>
+          <label class="check"><input type="checkbox" name="equipment"> Микрофон Sennheiser e835 — 300 ₽/день, остаток 2</label>
+          <label class="check"><input type="checkbox" name="equipment"> Комбик Vox AC15 — 500 ₽/день, остаток 1</label>
+          <label class="check"><input type="checkbox" name="equipment" disabled> Пульт Behringer Xenyx — нет в наличии</label>
+          <label class="check"><input type="checkbox" name="equipment"> Стойка для гитары — 100 ₽/день, остаток 5</label>
+        </fieldset>
+
+        <p class="chosen">Выбрано оборудование: Микрофон Shure SM58, Комбик Fender Champion</p>
+
+        <button type="submit" class="btn-primary" disabled>Оформить бронь</button>
+      </form>
+    </section>
+
+    <section id="report" class="section">
+      <h2>Брони за ноябрь 2026</h2>
+      <p class="section-note">Отчёт 01 из ДЗ 4 (dz4_reports.sql): сотрудники с тремя и более бронями за период с 01.11.2026 по 30.11.2026, суммы в рублях.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Сотрудник</th>
+              <th>Число броней, шт.</th>
+              <th>Выручка, ₽</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Игорь Ветров</td>
+              <td>12</td>
+              <td>19 300,00</td>
+            </tr>
+            <tr>
+              <td>Мария Ковалёва</td>
+              <td>10</td>
+              <td>17 600,00</td>
+            </tr>
+            <tr>
+              <td>Анна Соколова</td>
+              <td>3</td>
+              <td>6 300,00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="section-note">Строки отобраны условием HAVING COUNT(*) >= 3: в отчёт попали только сотрудники с тремя и более бронями.</p>
+    </section>
+
+  </main>
+
+  <footer class="page-footer">
+    <div class="container">
+      <p>SoundRoom — итоговый проект «Основы проектирования данных». Данные совпадают с результатами запросов dz3_queries.sql и dz4_reports.sql.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
