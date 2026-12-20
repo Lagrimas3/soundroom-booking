@@ -352,58 +352,42 @@ DETAIL: Ключ (client_id)=(999) отсутствует в таблице "cli
 
 ### 3. Выгрузка отчёта в CSV
 
-Отчёт 01 из ДЗ 4 (выручка по сотрудникам за ноябрь 2026) выгружается командой:
+Скрипт `dz6_export_report.sql` выгружает исходный отчёт 01 из ДЗ 4, включая `HAVING COUNT(*) >= 3` и сортировку по сумме и имени. Запуск из папки проекта:
 
-```sql
-\copy (SELECT e.full_name AS employee, date_trunc('month', b.starts_at) AS month, COUNT(b.id) AS bookings_count, SUM(b.total_price) AS total_amount FROM bookings b JOIN employees e ON e.id = b.employee_id WHERE b.starts_at >= TIMESTAMPTZ '2026-11-01 00:00+10' AND b.starts_at < TIMESTAMPTZ '2026-12-01 00:00+10' GROUP BY e.full_name, date_trunc('month', b.starts_at) ORDER BY total_amount DESC) TO 'report_01_november.csv' WITH (FORMAT csv, HEADER true)
+```bash
+psql -U postgres -d soundroom -f dz6_export_report.sql
 ```
 
-Результат: 3 строки в файле report_01_november.csv. Первая строка данных совпадает с SQL-запросом:
-
-```
-Игорь Ветров,2026-11-01 00:00:00+10,12,19300.00
-```
+Получили три строки в `report_01_november.csv`. Первая строка: Игорь Ветров, 12 броней на 19 300 ₽. Январские брони из импорта не входят в отчёт. Часовой пояс выгрузки: `Asia/Vladivostok`.
 
 ### 4. Увеличенный набор данных
 
-Копия базы создаётся шаблоном, затем наполняется скриптом dz6_scale.sql (100 000 броней за 2024-2027 годы через generate_series, ссылки на существующие клиентов, комнаты и сотрудников):
+На отдельной копии базы `soundroom_big` скрипт `dz6_scale.sql` добавляет 100 000 броней. В тесте после импорта и генерации было 100 041 строка.
 
 ```sql
 CREATE DATABASE soundroom_big TEMPLATE soundroom;
 ```
 
-После загрузки и ANALYZE: bookings_total = 100 041 строка.
-
-### 5. План запроса до и после индекса (файл dz6_index_test.sql)
-
-Целевой запрос: сколько броней начинается 2026-11-05.
-
-До индекса:
-
-```
-Seq Scan on bookings
-Rows Removed by Filter: 99972
-Buffers: shared hit=1137
-Execution Time: 19.175 ms
+```bash
+psql -U postgres -d soundroom_big -c "SET TIME ZONE 'Asia/Vladivostok'" -f dz6_scale.sql
+psql -U postgres -d soundroom_big -f dz6_index_test.sql
 ```
 
-Создаём индекс и обновляем статистику:
+### 5. План исходного отчёта до и после индекса
 
-```sql
-CREATE INDEX bookings_starts_at_idx ON bookings (starts_at);
-ANALYZE bookings;
-```
+`dz6_index_test.sql` запускает один и тот же отчёт 01 из `dz4_reports.sql` дважды через `EXPLAIN (ANALYZE, BUFFERS, TIMING OFF)`: до и после создания B-tree по `bookings.starts_at`. Ничего копировать из комментариев не нужно. После проверки транзакция откатывается, чтобы тест можно было повторить на той же копии.
 
-После индекса:
+Один прогон PostgreSQL 18 на 100 041 броне:
 
-```
-Index Only Scan using bookings_starts_at_idx
-Index Cond: (starts_at >= '2026-11-05 00:00:00+10' ...) AND (starts_at < '2026-11-06 00:00:00+10' ...)
-Buffers: shared hit=2 read=2
-Execution Time: 0.604 ms
-```
+| Метрика | До индекса | После индекса |
+|---|---:|---:|
+| Чтение `bookings` | Seq Scan | Bitmap Index Scan + Bitmap Heap Scan |
+| Строк по условию периода | 2 065 | 2 065 |
+| Строк отчёта после HAVING | 3 | 3 |
+| Буферы на чтение `bookings` (hit + read) | 1 137 | 95 |
+| Время выполнения, мс | 12,905 | 1,901 |
 
-Вывод: запрос читает малую долю строк (69 из 100 041), поэтому PostgreSQL после создания индекса выбирает Index Only Scan: время выполнения упало с 19.175 мс до 0.604 мс, число прочитанных буферов — с 1137 до 4. До индекса последовательное сканирование выбиралось потому, что без индекса читать таблицу целиком дешевле, а после индекса планировщик видит, что условие по starts_at выбирает меньше одного процента строк, и использует индекс.
+Индекс помог выбрать нужный диапазон дат, не проходя последовательно по всей таблице. Число строк отчёта не изменилось. Время и точный план зависят от окружения и состояния кэша.
 
 ## ДЗ 7. Страница рабочего места сотрудника (HTML и CSS)
 
