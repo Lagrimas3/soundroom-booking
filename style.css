@@ -264,12 +264,6 @@ tbody tr:hover {
   color: var(--ok);
 }
 
-.result-error {
-  background: #fee2e2;
-  border: 1px solid #fca5a5;
-  color: #991b1b;
-}
-
 .result-title {
   margin: 0 0 8px;
   font-weight: 700;
@@ -303,7 +297,22 @@ tbody tr:hover {
   gap: 4px;
 }
 
+.field-error {
+  display: block;
+  color: #991b1b;
+  font-size: 14px;
+}
+
+.field-error:empty {
+  display: none;
+}
+
+.booking-form [aria-invalid="true"] {
+  border-color: #b91c1c;
+}
+
 .equipment {
+  min-width: 0;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 14px 16px;
@@ -312,7 +321,7 @@ tbody tr:hover {
 
 .equipment-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   gap: 8px 20px;
 }
 
@@ -381,6 +390,10 @@ tbody tr:hover {
 }
 
 @media (max-width: 720px) {
+  .page-header {
+    position: static;
+  }
+
   .header-inner {
     flex-direction: column;
     align-items: flex-start;

@@ -42,47 +42,47 @@ var equipment = [
 ];
 
 var bookings = [
-  { id: 1, clientId: 1, roomId: 2, startsAt: "2026-11-01 18:00", status: "завершено" },
-  { id: 2, clientId: 2, roomId: 3, startsAt: "2026-11-01 19:00", status: "завершено" },
-  { id: 3, clientId: 3, roomId: 1, startsAt: "2026-12-01 10:00", status: "завершено" },
-  { id: 4, clientId: 4, roomId: 2, startsAt: "2026-12-01 18:00", status: "завершено" },
-  { id: 5, clientId: 5, roomId: 3, startsAt: "2026-11-05 20:00", status: "завершено" },
-  { id: 6, clientId: 6, roomId: 1, startsAt: "2026-11-08 15:00", status: "завершено" },
-  { id: 7, clientId: 7, roomId: 2, startsAt: "2026-11-12 19:00", status: "завершено" },
-  { id: 8, clientId: 8, roomId: 3, startsAt: "2026-11-15 18:00", status: "завершено" },
-  { id: 9, clientId: 9, roomId: 1, startsAt: "2026-11-18 20:00", status: "завершено" },
-  { id: 10, clientId: 10, roomId: 2, startsAt: "2026-11-22 17:00", status: "завершено" },
-  { id: 11, clientId: 1, roomId: 3, startsAt: "2026-11-25 19:00", status: "завершено" },
-  { id: 12, clientId: 2, roomId: 1, startsAt: "2026-11-28 14:00", status: "завершено" },
-  { id: 13, clientId: 3, roomId: 2, startsAt: "2026-11-30 18:00", status: "завершено" },
-  { id: 14, clientId: 4, roomId: 3, startsAt: "2026-11-03 19:00", status: "завершено" },
-  { id: 15, clientId: 5, roomId: 1, startsAt: "2026-11-06 11:00", status: "завершено" },
-  { id: 16, clientId: 6, roomId: 2, startsAt: "2026-11-09 20:00", status: "завершено" },
-  { id: 17, clientId: 7, roomId: 3, startsAt: "2026-11-13 18:00", status: "завершено" },
-  { id: 18, clientId: 8, roomId: 1, startsAt: "2026-11-16 16:00", status: "завершено" },
-  { id: 19, clientId: 9, roomId: 2, startsAt: "2026-11-20 19:00", status: "завершено" },
-  { id: 20, clientId: 10, roomId: 3, startsAt: "2026-11-24 20:00", status: "завершено" },
-  { id: 21, clientId: 1, roomId: 1, startsAt: "2026-11-27 12:00", status: "завершено" },
-  { id: 22, clientId: 2, roomId: 2, startsAt: "2026-12-02 18:00", status: "оплачено" },
-  { id: 23, clientId: 3, roomId: 3, startsAt: "2026-12-03 19:00", status: "оплачено" },
-  { id: 24, clientId: 4, roomId: 2, startsAt: "2026-12-04 20:00", status: "отменено" },
-  { id: 25, clientId: 5, roomId: 1, startsAt: "2026-12-05 18:00", status: "ожидает оплаты" },
-  { id: 26, clientId: 11, roomId: 2, startsAt: "2026-11-02 18:00", status: "завершено" },
-  { id: 27, clientId: 12, roomId: 1, startsAt: "2026-11-07 14:00", status: "завершено" },
-  { id: 28, clientId: 13, roomId: 3, startsAt: "2026-11-11 19:00", status: "завершено" },
-  { id: 29, clientId: 14, roomId: 2, startsAt: "2026-11-19 18:00", status: "завершено" },
-  { id: 30, clientId: 15, roomId: 1, startsAt: "2026-11-26 11:00", status: "завершено" },
-  { id: 31, clientId: 16, roomId: 3, startsAt: "2026-12-02 19:00", status: "оплачено" },
-  { id: 32, clientId: 17, roomId: 2, startsAt: "2026-12-03 18:00", status: "оплачено" },
-  { id: 33, clientId: 18, roomId: 1, startsAt: "2026-12-04 15:00", status: "ожидает оплаты" },
-  { id: 34, clientId: 19, roomId: 3, startsAt: "2026-12-05 20:00", status: "оплачено" },
-  { id: 35, clientId: 6, roomId: 1, startsAt: "2026-11-01 00:00", status: "завершено" },
-  { id: 36, clientId: 7, roomId: 1, startsAt: "2026-12-01 00:00", status: "завершено" },
-  { id: 37, clientId: 6, roomId: 2, startsAt: "2027-01-10 18:00", status: "оплачено" },
-  { id: 38, clientId: 8, roomId: 3, startsAt: "2027-01-11 19:00", status: "оплачено" },
-  { id: 39, clientId: 12, roomId: 1, startsAt: "2027-01-12 14:00", status: "ожидает оплаты" },
-  { id: 40, clientId: 15, roomId: 2, startsAt: "2027-01-13 20:00", status: "оплачено" },
-  { id: 41, clientId: 20, roomId: 3, startsAt: "2027-01-14 18:00", status: "ожидает оплаты" }
+  { id: 1, clientId: 1, roomId: 2, startsAt: "2026-11-01 18:00", endsAt: "2026-11-01 21:00", status: "завершено" },
+  { id: 2, clientId: 2, roomId: 3, startsAt: "2026-11-01 19:00", endsAt: "2026-11-01 22:00", status: "завершено" },
+  { id: 3, clientId: 3, roomId: 1, startsAt: "2026-12-01 10:00", endsAt: "2026-12-01 12:00", status: "завершено" },
+  { id: 4, clientId: 4, roomId: 2, startsAt: "2026-12-01 18:00", endsAt: "2026-12-01 21:00", status: "завершено" },
+  { id: 5, clientId: 5, roomId: 3, startsAt: "2026-11-05 20:00", endsAt: "2026-11-05 23:00", status: "завершено" },
+  { id: 6, clientId: 6, roomId: 1, startsAt: "2026-11-08 15:00", endsAt: "2026-11-08 17:00", status: "завершено" },
+  { id: 7, clientId: 7, roomId: 2, startsAt: "2026-11-12 19:00", endsAt: "2026-11-12 22:00", status: "завершено" },
+  { id: 8, clientId: 8, roomId: 3, startsAt: "2026-11-15 18:00", endsAt: "2026-11-15 21:00", status: "завершено" },
+  { id: 9, clientId: 9, roomId: 1, startsAt: "2026-11-18 20:00", endsAt: "2026-11-18 22:00", status: "завершено" },
+  { id: 10, clientId: 10, roomId: 2, startsAt: "2026-11-22 17:00", endsAt: "2026-11-22 20:00", status: "завершено" },
+  { id: 11, clientId: 1, roomId: 3, startsAt: "2026-11-25 19:00", endsAt: "2026-11-25 22:00", status: "завершено" },
+  { id: 12, clientId: 2, roomId: 1, startsAt: "2026-11-28 14:00", endsAt: "2026-11-28 16:00", status: "завершено" },
+  { id: 13, clientId: 3, roomId: 2, startsAt: "2026-11-30 18:00", endsAt: "2026-11-30 21:00", status: "завершено" },
+  { id: 14, clientId: 4, roomId: 3, startsAt: "2026-11-03 19:00", endsAt: "2026-11-03 22:00", status: "завершено" },
+  { id: 15, clientId: 5, roomId: 1, startsAt: "2026-11-06 11:00", endsAt: "2026-11-06 13:00", status: "завершено" },
+  { id: 16, clientId: 6, roomId: 2, startsAt: "2026-11-09 20:00", endsAt: "2026-11-09 23:00", status: "завершено" },
+  { id: 17, clientId: 7, roomId: 3, startsAt: "2026-11-13 18:00", endsAt: "2026-11-13 21:00", status: "завершено" },
+  { id: 18, clientId: 8, roomId: 1, startsAt: "2026-11-16 16:00", endsAt: "2026-11-16 18:00", status: "завершено" },
+  { id: 19, clientId: 9, roomId: 2, startsAt: "2026-11-20 19:00", endsAt: "2026-11-20 22:00", status: "завершено" },
+  { id: 20, clientId: 10, roomId: 3, startsAt: "2026-11-24 20:00", endsAt: "2026-11-24 23:00", status: "завершено" },
+  { id: 21, clientId: 1, roomId: 1, startsAt: "2026-11-27 12:00", endsAt: "2026-11-27 14:00", status: "завершено" },
+  { id: 22, clientId: 2, roomId: 2, startsAt: "2026-12-02 18:00", endsAt: "2026-12-02 21:00", status: "оплачено" },
+  { id: 23, clientId: 3, roomId: 3, startsAt: "2026-12-03 19:00", endsAt: "2026-12-03 22:00", status: "оплачено" },
+  { id: 24, clientId: 4, roomId: 2, startsAt: "2026-12-04 20:00", endsAt: "2026-12-04 23:00", status: "отменено" },
+  { id: 25, clientId: 5, roomId: 1, startsAt: "2026-12-05 18:00", endsAt: "2026-12-05 20:00", status: "ожидает оплаты" },
+  { id: 26, clientId: 11, roomId: 2, startsAt: "2026-11-02 18:00", endsAt: "2026-11-02 21:00", status: "завершено" },
+  { id: 27, clientId: 12, roomId: 1, startsAt: "2026-11-07 14:00", endsAt: "2026-11-07 16:00", status: "завершено" },
+  { id: 28, clientId: 13, roomId: 3, startsAt: "2026-11-11 19:00", endsAt: "2026-11-11 22:00", status: "завершено" },
+  { id: 29, clientId: 14, roomId: 2, startsAt: "2026-11-19 18:00", endsAt: "2026-11-19 21:00", status: "завершено" },
+  { id: 30, clientId: 15, roomId: 1, startsAt: "2026-11-26 11:00", endsAt: "2026-11-26 13:00", status: "завершено" },
+  { id: 31, clientId: 16, roomId: 3, startsAt: "2026-12-02 19:00", endsAt: "2026-12-02 22:00", status: "оплачено" },
+  { id: 32, clientId: 17, roomId: 2, startsAt: "2026-12-03 18:00", endsAt: "2026-12-03 21:00", status: "оплачено" },
+  { id: 33, clientId: 18, roomId: 1, startsAt: "2026-12-04 15:00", endsAt: "2026-12-04 17:00", status: "ожидает оплаты" },
+  { id: 34, clientId: 19, roomId: 3, startsAt: "2026-12-05 20:00", endsAt: "2026-12-05 23:00", status: "оплачено" },
+  { id: 35, clientId: 6, roomId: 1, startsAt: "2026-11-01 00:00", endsAt: "2026-11-01 02:00", status: "завершено" },
+  { id: 36, clientId: 7, roomId: 1, startsAt: "2026-12-01 00:00", endsAt: "2026-12-01 02:00", status: "завершено" },
+  { id: 37, clientId: 6, roomId: 2, startsAt: "2027-01-10 18:00", endsAt: "2027-01-10 21:00", status: "оплачено" },
+  { id: 38, clientId: 8, roomId: 3, startsAt: "2027-01-11 19:00", endsAt: "2027-01-11 22:00", status: "оплачено" },
+  { id: 39, clientId: 12, roomId: 1, startsAt: "2027-01-12 14:00", endsAt: "2027-01-12 16:00", status: "ожидает оплаты" },
+  { id: 40, clientId: 15, roomId: 2, startsAt: "2027-01-13 20:00", endsAt: "2027-01-13 23:00", status: "оплачено" },
+  { id: 41, clientId: 20, roomId: 3, startsAt: "2027-01-14 18:00", endsAt: "2027-01-14 21:00", status: "ожидает оплаты" }
 ];
 
 var bookingEquipment = [
@@ -172,7 +172,7 @@ function visibleBookings() {
   var sorted = bookings.slice().sort(function (a, b) {
     return a.startsAt < b.startsAt ? -1 : a.startsAt > b.startsAt ? 1 : a.id - b.id;
   });
-  if (!currentFilter) return sorted.slice(0, 10);
+  if (!currentFilter) return sorted;
   var query = currentFilter.toLowerCase();
   return sorted.filter(function (b) {
     return clientName(b.clientId).toLowerCase().indexOf(query) !== -1 ||
@@ -188,7 +188,7 @@ function renderBookings() {
   if (rows.length === 0) {
     var tr = document.createElement("tr");
     var td = document.createElement("td");
-    td.colSpan = 5;
+    td.colSpan = 6;
     td.textContent = "По запросу «" + currentFilter + "» ничего не найдено.";
     tr.appendChild(td);
     tbody.appendChild(tr);
@@ -201,6 +201,7 @@ function renderBookings() {
     tr.appendChild(cell(clientName(b.clientId)));
     tr.appendChild(cell(roomName(b.roomId)));
     tr.appendChild(cell(formatDateTime(b.startsAt)));
+    tr.appendChild(cell(formatDateTime(b.endsAt)));
     var td = document.createElement("td");
     var span = document.createElement("span");
     span.className = badgeClass(b.status);
@@ -211,7 +212,7 @@ function renderBookings() {
   });
   note.textContent = currentFilter
     ? "Найдено броней: " + rows.length + ". Сбросьте поиск, чтобы вернуть полный список."
-    : "Первые 10 броней по дате начала. Запрос 01 из ДЗ 3 (dz3_queries.sql). Всего броней: " + bookings.length + ".";
+    : "Все брони по дате начала. Всего: " + bookings.length + ".";
 }
 
 function cell(text) {
@@ -265,67 +266,109 @@ function selectedEquipment() {
   return ids;
 }
 
-function showResult(html, isError) {
+function showResult(html) {
   var box = document.getElementById("form-result");
   box.innerHTML = "";
   var card = document.createElement("div");
-  card.className = isError ? "result-card result-error" : "result-card result-ok";
+  card.className = "result-card result-ok";
   card.innerHTML = html;
   box.appendChild(card);
   box.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
+// Даты в данных и форме записаны в одном местном времени студии.
+function findRoomConflict(roomId, start, end) {
+  return bookings.find(function (booking) {
+    return booking.roomId === roomId &&
+      start < booking.endsAt && booking.startsAt < end;
+  });
+}
+
+function readBooking(form) {
+  return {
+    clientId: Number(form.elements.client.value),
+    roomId: Number(form.elements.room.value),
+    date: form.elements.date.value,
+    startTime: form.elements.starts_at.value,
+    endTime: form.elements.ends_at.value,
+    equipmentIds: selectedEquipment()
+  };
+}
+
+function bookingErrors(draft) {
+  var errors = {};
+  if (!clients.some(function (c) { return c.id === draft.clientId; })) {
+    errors.client = "Выберите клиента из списка.";
+  }
+  if (!rooms.some(function (r) { return r.id === draft.roomId; })) {
+    errors.room = "Выберите комнату из списка.";
+  }
+  if (!draft.date) errors.date = "Укажите дату брони.";
+  if (!draft.startTime) errors.starts_at = "Укажите время начала.";
+  if (!draft.endTime) errors.ends_at = "Укажите время окончания.";
+  if (draft.startTime && draft.endTime && draft.endTime <= draft.startTime) {
+    errors.ends_at = "Окончание должно быть позже начала.";
+  }
+  if (!errors.room && !errors.date && !errors.starts_at && !errors.ends_at) {
+    var conflict = findRoomConflict(draft.roomId, draft.date + " " + draft.startTime,
+      draft.date + " " + draft.endTime);
+    if (conflict) {
+      errors.room = "Комната занята: бронь № " + conflict.id + ", " +
+        formatDateTime(conflict.startsAt) + " - " + formatDateTime(conflict.endsAt) +
+        ". Выберите другую комнату или время.";
+    }
+  }
+
+  var seen = [];
+  var equipmentErrors = [];
+  draft.equipmentIds.forEach(function (id) {
+    var item = equipment.find(function (entry) { return entry.id === id; });
+    if (seen.indexOf(id) !== -1) {
+      equipmentErrors.push("Каждую позицию можно выбрать только один раз.");
+    } else if (!item || item.availableCount <= 0) {
+      equipmentErrors.push((item ? item.name : "Оборудование № " + id) +
+        ": нет в наличии. Снимите отметку или выберите другую позицию.");
+    }
+    seen.push(id);
+  });
+  if (equipmentErrors.length) errors.equipment = equipmentErrors.join(" ");
+  return errors;
+}
+
+var validationShown = false;
+var fieldNames = ["client", "room", "date", "starts_at", "ends_at", "equipment"];
+
+function displayErrors(form, errors) {
+  fieldNames.forEach(function (name) {
+    var field = name === "equipment" ? document.getElementById("equipment-group") : form.elements[name];
+    var message = document.getElementById("error-" + name);
+    message.textContent = errors[name] || "";
+    if (errors[name]) field.setAttribute("aria-invalid", "true");
+    else field.removeAttribute("aria-invalid");
+  });
+}
+
 function handleSubmit(event) {
   event.preventDefault();
   var form = event.target;
-  var errors = [];
-
-  var clientId = Number(form.client.value);
-  var roomId = Number(form.room.value);
-  var date = form.date.value;
-  var startsAt = form.starts_at.value;
-  var endsAt = form.ends_at.value;
-  var chosen = selectedEquipment();
-
-  if (!clientId) {
-    errors.push("Не выбран клиент. Выберите клиента из списка.");
-  } else if (!clients.some(function (c) { return c.id === clientId; })) {
-    errors.push("Клиент с идентификатором " + clientId + " не найден в базе. Выберите клиента из списка.");
-  }
-
-  if (!roomId) {
-    errors.push("Не выбрана комната. Выберите комнату из списка.");
-  } else if (!rooms.some(function (r) { return r.id === roomId; })) {
-    errors.push("Комната с идентификатором " + roomId + " не найдена в базе. Выберите комнату из списка.");
-  }
-
-  if (!date) errors.push("Не указана дата брони. Заполните поле «Дата».");
-  if (!startsAt) errors.push("Не указано время начала. Заполните поле «Начало».");
-  if (!endsAt) errors.push("Не указано время окончания. Заполните поле «Конец».");
-  if (date && startsAt && endsAt && endsAt <= startsAt) {
-    errors.push("Время окончания раньше или совпадает со временем начала. Укажите корректный интервал.");
-  }
-
-  var uniqueChosen = chosen.filter(function (id, index) { return chosen.indexOf(id) === index; });
-  if (uniqueChosen.length !== chosen.length) {
-    errors.push("Одна позиция оборудования выбрана дважды. Каждая позиция может встречаться в брони только один раз.");
-  }
-
-  var unavailable = chosen.filter(function (id) {
-    var item = equipment.find(function (e) { return e.id === id; });
-    return !item || item.availableCount <= 0;
-  });
-  if (unavailable.length > 0) {
-    errors.push(unavailable.map(function (id) {
-      var item = equipment.find(function (e) { return e.id === id; });
-      return "«" + (item ? item.name : "оборудование №" + id) + "» уже забронирован или закончился. Уберите его из списка или выберите другое оборудование.";
-    }).join("<br>"));
-  }
-
-  if (errors.length > 0) {
-    showResult("<p class=\"result-title\">Операция отклонена. Новых записей нет.</p><p>" + errors.join("</p><p>") + "</p>", true);
+  var draft = readBooking(form);
+  var errors = bookingErrors(draft);
+  displayErrors(form, errors);
+  var firstError = fieldNames.find(function (name) { return Boolean(errors[name]); });
+  if (firstError) {
+    validationShown = true;
+    document.getElementById("form-result").textContent = "";
+    var target = firstError === "equipment" ? document.getElementById("equipment-group") : form.elements[firstError];
+    target.focus();
     return;
   }
+  validationShown = false;
+  var clientId = draft.clientId;
+  var roomId = draft.roomId;
+  var date = draft.date;
+  var startsAt = date + " " + draft.startTime;
+  var endsAt = date + " " + draft.endTime;
+  var chosen = draft.equipmentIds;
 
   var newBookingId = bookings.reduce(function (max, b) { return Math.max(max, b.id); }, 0) + 1;
   var newPositionId = bookingEquipment.reduce(function (max, p) { return Math.max(max, p.id); }, 0) + 1;
@@ -334,7 +377,8 @@ function handleSubmit(event) {
     id: newBookingId,
     clientId: clientId,
     roomId: roomId,
-    startsAt: date + " " + startsAt,
+    startsAt: startsAt,
+    endsAt: endsAt,
     status: "оплачено"
   });
   chosen.forEach(function (equipmentId) {
@@ -355,8 +399,7 @@ function handleSubmit(event) {
   }).join(" ");
 
   showResult(
-    "<p class=\"result-title\">Бронь № " + newBookingId + " оформлена — " + clientName(clientId) + ", " + roomName(roomId) + ", " + formatDateTime(date + " " + startsAt) + "</p><p>" + itemsHtml + "</p>",
-    false
+    "<p class=\"result-title\">Бронь № " + newBookingId + " оформлена — " + clientName(clientId) + ", " + roomName(roomId) + ", " + formatDateTime(startsAt) + " - " + draft.endTime + "</p><p>" + itemsHtml + "</p>"
   );
 }
 
@@ -404,5 +447,9 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   document.getElementById("equipment-list").addEventListener("change", updateChosen);
-  document.getElementById("booking-form").addEventListener("submit", handleSubmit);
+  var form = document.getElementById("booking-form");
+  form.addEventListener("submit", handleSubmit);
+  form.addEventListener("input", function () {
+    if (validationShown) displayErrors(form, bookingErrors(readBooking(form)));
+  });
 });

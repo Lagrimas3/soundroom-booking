@@ -31,7 +31,7 @@
       <div class="section-head">
         <div>
           <h1>Журнал броней</h1>
-          <p class="section-note" id="bookings-note">Первые 10 броней по дате начала. Запрос 01 из ДЗ 3 (dz3_queries.sql).</p>
+          <p class="section-note" id="bookings-note">Все брони по дате начала.</p>
         </div>
         <div class="search">
           <label class="search-label" for="search-input">Поиск по названию</label>
@@ -48,6 +48,7 @@
               <th>Клиент</th>
               <th>Комната</th>
               <th>Начало</th>
+              <th>Конец</th>
               <th>Статус</th>
             </tr>
           </thead>
@@ -60,37 +61,43 @@
       <h2>Новая бронь</h2>
       <p class="section-note">Операция из ДЗ 5 (dz5_scenario_a.sql): оформление брони с выбранным оборудованием. Изменения применяются в данных страницы без перезагрузки.</p>
 
-      <form class="booking-form" id="booking-form" action="#" method="post">
+      <form class="booking-form" id="booking-form" novalidate action="#" method="post">
         <div class="form-grid">
-          <label class="field">
-            <span class="field-label">Клиент</span>
-            <select name="client" id="client-select"></select>
-          </label>
+          <div class="field">
+            <label class="field-label" for="client-select">Клиент</label>
+            <select required aria-describedby="error-client" name="client" id="client-select"></select>
+            <span class="field-error" id="error-client"></span>
+          </div>
 
-          <label class="field">
-            <span class="field-label">Комната</span>
-            <select name="room" id="room-select"></select>
-          </label>
+          <div class="field">
+            <label class="field-label" for="room-select">Комната</label>
+            <select required aria-describedby="error-room" name="room" id="room-select"></select>
+            <span class="field-error" id="error-room"></span>
+          </div>
 
-          <label class="field">
-            <span class="field-label">Дата</span>
-            <input type="date" name="date" value="2026-12-19">
-          </label>
+          <div class="field">
+            <label class="field-label" for="booking-date">Дата</label>
+            <input type="date" id="booking-date" required aria-describedby="error-date" name="date" value="2026-12-19">
+            <span class="field-error" id="error-date"></span>
+          </div>
 
-          <label class="field">
-            <span class="field-label">Начало</span>
-            <input type="time" name="starts_at" value="18:00">
-          </label>
+          <div class="field">
+            <label class="field-label" for="booking-start">Начало</label>
+            <input type="time" id="booking-start" required aria-describedby="error-starts_at" name="starts_at" value="18:00">
+            <span class="field-error" id="error-starts_at"></span>
+          </div>
 
-          <label class="field">
-            <span class="field-label">Конец</span>
-            <input type="time" name="ends_at" value="21:00">
-          </label>
+          <div class="field">
+            <label class="field-label" for="booking-end">Конец</label>
+            <input type="time" id="booking-end" required aria-describedby="error-ends_at" name="ends_at" value="21:00">
+            <span class="field-error" id="error-ends_at"></span>
+          </div>
         </div>
 
-        <fieldset class="equipment">
+        <fieldset class="equipment" id="equipment-group" tabindex="-1" aria-describedby="error-equipment">
           <legend>Оборудование к брони</legend>
           <div id="equipment-list" class="equipment-grid"></div>
+          <span class="field-error" id="error-equipment"></span>
         </fieldset>
 
         <p class="chosen" id="chosen-equipment">Оборудование не выбрано</p>
@@ -98,7 +105,7 @@
         <button type="submit" class="btn-primary">Оформить бронь</button>
       </form>
 
-      <div id="form-result"></div>
+      <div id="form-result" role="status"></div>
     </section>
 
     <section id="report" class="section">
