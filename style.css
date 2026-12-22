@@ -215,6 +215,70 @@ tbody tr:hover {
   background: var(--ok-bg);
 }
 
+.badge-paid {
+  color: #1d4ed8;
+  background: #dbeafe;
+}
+
+.badge-wait {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.badge-cancel {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+.badge-picked {
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+}
+
+.btn-reset {
+  align-self: flex-start;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--accent-dark);
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.btn-reset:hover {
+  background: var(--accent-soft);
+}
+
+.result-card {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  font-size: 15px;
+}
+
+.result-ok {
+  background: var(--ok-bg);
+  border: 1px solid #86efac;
+  color: var(--ok);
+}
+
+.result-title {
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+.result-card p {
+  margin: 0 0 6px;
+}
+
+.result-item {
+  display: inline-block;
+  margin: 0 12px 4px 0;
+  font-weight: 600;
+}
+
 .booking-form {
   display: flex;
   flex-direction: column;
@@ -233,13 +297,31 @@ tbody tr:hover {
   gap: 4px;
 }
 
+.field-error {
+  display: block;
+  color: #991b1b;
+  font-size: 14px;
+}
+
+.field-error:empty {
+  display: none;
+}
+
+.booking-form [aria-invalid="true"] {
+  border-color: #b91c1c;
+}
+
 .equipment {
+  min-width: 0;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 14px 16px;
   margin: 0;
+}
+
+.equipment-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   gap: 8px 20px;
 }
 
@@ -308,6 +390,10 @@ tbody tr:hover {
 }
 
 @media (max-width: 720px) {
+  .page-header {
+    position: static;
+  }
+
   .header-inner {
     flex-direction: column;
     align-items: flex-start;

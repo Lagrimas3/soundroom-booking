@@ -31,12 +31,13 @@
       <div class="section-head">
         <div>
           <h1>Журнал броней</h1>
-          <p class="section-note">Первые 10 броней по дате начала. Запрос 01 из ДЗ 3 (dz3_queries.sql).</p>
+          <p class="section-note" id="bookings-note">Все брони по дате начала.</p>
         </div>
-        <label class="search">
-          <span class="search-label">Поиск по названию</span>
-          <input type="search" placeholder="Например: микрофон">
-        </label>
+        <div class="search">
+          <label class="search-label" for="search-input">Поиск по названию</label>
+          <input type="search" id="search-input" placeholder="Например: мальцева или лофт">
+          <button type="button" id="search-reset" class="btn-reset">Сбросить поиск</button>
+        </div>
       </div>
 
       <div class="table-wrap">
@@ -47,157 +48,64 @@
               <th>Клиент</th>
               <th>Комната</th>
               <th>Начало</th>
+              <th>Конец</th>
               <th>Статус</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td>35</td>
-              <td>Соня Мальцева</td>
-              <td>Комната №1 «Гараж»</td>
-              <td>01.11.2026, 00:00</td>
-              <td><span class="badge badge-done">Завершена</span></td>
-            </tr>
-            <tr>
-              <td>1</td>
-              <td>Павел Громов</td>
-              <td>Комната №2 «Лофт»</td>
-              <td>01.11.2026, 18:00</td>
-              <td><span class="badge badge-done">Завершена</span></td>
-            </tr>
-            <tr>
-              <td>2</td>
-              <td>Лена Штерн</td>
-              <td>Комната №3 «Сцена»</td>
-              <td>01.11.2026, 19:00</td>
-              <td><span class="badge badge-done">Завершена</span></td>
-            </tr>
-            <tr>
-              <td>26</td>
-              <td>Григорий Лунёв</td>
-              <td>Комната №2 «Лофт»</td>
-              <td>02.11.2026, 18:00</td>
-              <td><span class="badge badge-done">Завершена</span></td>
-            </tr>
-            <tr>
-              <td>14</td>
-              <td>Ольга Радуга</td>
-              <td>Комната №3 «Сцена»</td>
-              <td>03.11.2026, 19:00</td>
-              <td><span class="badge badge-done">Завершена</span></td>
-            </tr>
-            <tr>
-              <td>5</td>
-              <td>Тимур Алиев</td>
-              <td>Комната №3 «Сцена»</td>
-              <td>05.11.2026, 20:00</td>
-              <td><span class="badge badge-done">Завершена</span></td>
-            </tr>
-            <tr>
-              <td>15</td>
-              <td>Тимур Алиев</td>
-              <td>Комната №1 «Гараж»</td>
-              <td>06.11.2026, 11:00</td>
-              <td><span class="badge badge-done">Завершена</span></td>
-            </tr>
-            <tr>
-              <td>27</td>
-              <td>Вера Соколихина</td>
-              <td>Комната №1 «Гараж»</td>
-              <td>07.11.2026, 14:00</td>
-              <td><span class="badge badge-done">Завершена</span></td>
-            </tr>
-            <tr>
-              <td>6</td>
-              <td>Соня Мальцева</td>
-              <td>Комната №1 «Гараж»</td>
-              <td>08.11.2026, 15:00</td>
-              <td><span class="badge badge-done">Завершена</span></td>
-            </tr>
-            <tr>
-              <td>16</td>
-              <td>Соня Мальцева</td>
-              <td>Комната №2 «Лофт»</td>
-              <td>09.11.2026, 20:00</td>
-              <td><span class="badge badge-done">Завершена</span></td>
-            </tr>
-          </tbody>
+          <tbody id="bookings-body"></tbody>
         </table>
       </div>
     </section>
 
     <section id="new-booking" class="section">
       <h2>Новая бронь</h2>
-      <p class="section-note">Операция из ДЗ 5 (dz5_scenario_a.sql): оформление брони с выбранным оборудованием. Кнопка пока отключена — отправка заработает в ДЗ 8.</p>
+      <p class="section-note">Операция из ДЗ 5 (dz5_scenario_a.sql): оформление брони с выбранным оборудованием. Изменения применяются в данных страницы без перезагрузки.</p>
 
-      <form class="booking-form" action="#" method="post">
+      <form class="booking-form" id="booking-form" novalidate action="#" method="post">
         <div class="form-grid">
-          <label class="field">
-            <span class="field-label">Клиент</span>
-            <select name="client">
-              <option>Павел Громов</option>
-              <option>Лена Штерн</option>
-              <option>Денис Крылов</option>
-              <option>Ольга Радуга</option>
-              <option>Тимур Алиев</option>
-              <option>Соня Мальцева</option>
-              <option>Виктор Плотин</option>
-              <option>Кира Зимина</option>
-              <option>Артём Снегирёв</option>
-              <option>Нина Фокина</option>
-              <option>Григорий Лунёв</option>
-              <option>Вера Соколихина</option>
-              <option>Роман Чижиков</option>
-              <option>Алина Берестова</option>
-              <option>Станислав Жук</option>
-              <option>Полина Крамер</option>
-              <option>Евгений Туманов</option>
-              <option>Яна Рубцова</option>
-              <option>Марк Седов</option>
-              <option>Василиса Орлова</option>
-            </select>
-          </label>
+          <div class="field">
+            <label class="field-label" for="client-select">Клиент</label>
+            <select required aria-describedby="error-client" name="client" id="client-select"></select>
+            <span class="field-error" id="error-client"></span>
+          </div>
 
-          <label class="field">
-            <span class="field-label">Комната</span>
-            <select name="room">
-              <option>Комната №1 «Гараж» — 400 ₽/час</option>
-              <option>Комната №2 «Лофт» — 600 ₽/час</option>
-              <option>Комната №3 «Сцена» — 900 ₽/час</option>
-              <option>Комната №4 «Каморка» — 300 ₽/час</option>
-            </select>
-          </label>
+          <div class="field">
+            <label class="field-label" for="room-select">Комната</label>
+            <select required aria-describedby="error-room" name="room" id="room-select"></select>
+            <span class="field-error" id="error-room"></span>
+          </div>
 
-          <label class="field">
-            <span class="field-label">Дата</span>
-            <input type="date" name="date" value="2026-12-16">
-          </label>
+          <div class="field">
+            <label class="field-label" for="booking-date">Дата</label>
+            <input type="date" id="booking-date" required aria-describedby="error-date" name="date" value="2026-12-19">
+            <span class="field-error" id="error-date"></span>
+          </div>
 
-          <label class="field">
-            <span class="field-label">Начало</span>
-            <input type="time" name="starts_at" value="18:00">
-          </label>
+          <div class="field">
+            <label class="field-label" for="booking-start">Начало</label>
+            <input type="time" id="booking-start" required aria-describedby="error-starts_at" name="starts_at" value="18:00">
+            <span class="field-error" id="error-starts_at"></span>
+          </div>
 
-          <label class="field">
-            <span class="field-label">Конец</span>
-            <input type="time" name="ends_at" value="21:00">
-          </label>
+          <div class="field">
+            <label class="field-label" for="booking-end">Конец</label>
+            <input type="time" id="booking-end" required aria-describedby="error-ends_at" name="ends_at" value="21:00">
+            <span class="field-error" id="error-ends_at"></span>
+          </div>
         </div>
 
-        <fieldset class="equipment">
+        <fieldset class="equipment" id="equipment-group" tabindex="-1" aria-describedby="error-equipment">
           <legend>Оборудование к брони</legend>
-          <label class="check"><input type="checkbox" name="equipment" checked> Микрофон Shure SM58 — 250 ₽/день, остаток 2</label>
-          <label class="check"><input type="checkbox" name="equipment" checked> Комбик Fender Champion — 400 ₽/день, остаток 1</label>
-          <label class="check"><input type="checkbox" name="equipment"> Микрофон Sennheiser e835 — 300 ₽/день, остаток 2</label>
-          <label class="check"><input type="checkbox" name="equipment"> Комбик Vox AC15 — 500 ₽/день, остаток 1</label>
-          <label class="check"><input type="checkbox" name="equipment" disabled> Пульт Behringer Xenyx — нет в наличии</label>
-          <label class="check"><input type="checkbox" name="equipment"> Стойка для гитары — 100 ₽/день, остаток 5</label>
+          <div id="equipment-list" class="equipment-grid"></div>
+          <span class="field-error" id="error-equipment"></span>
         </fieldset>
 
-        <p class="chosen">Выбрано оборудование: Микрофон Shure SM58, Комбик Fender Champion</p>
+        <p class="chosen" id="chosen-equipment">Оборудование не выбрано</p>
 
-        <button type="submit" class="btn-primary" disabled>Оформить бронь</button>
+        <button type="submit" class="btn-primary">Оформить бронь</button>
       </form>
+
+      <div id="form-result" role="status"></div>
     </section>
 
     <section id="report" class="section">
@@ -243,5 +151,6 @@
     </div>
   </footer>
 
+  <script src="app.js"></script>
 </body>
 </html>
